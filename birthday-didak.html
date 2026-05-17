@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Didak! 🎂</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --green-light: #a8edca;
+        --green-mid: #52c27e;
+        --green-dark: #2a7d50;
+        --green-bg: #f0faf5;
+        --green-pale: #e2f8ee;
+        --white: #ffffff;
+        --text: #1c3d2c;
+        --subtle: #6b9e82;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: var(--white);
+        overflow-x: hidden;
+      }
+
+      /* ── canvas overlay ── */
+      #confetti-canvas {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 999;
+      }
+
+      /* ── screens ── */
+      .screen {
+        min-height: 100vh;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 24px;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+      }
+      .screen.active {
+        display: flex;
+      }
+      .screen.pop-in {
+        animation: screenIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      @keyframes screenIn {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ══════════════════════════════
+       SCREEN 1 — HERO
+    ══════════════════════════════ */
+      #s1 {
+        background: linear-gradient(
+          160deg,
+          var(--white) 0%,
+          var(--green-pale) 100%
+        );
+      }
+
+      .sparkle-field {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .sp {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green-mid);
+        opacity: 0;
+        animation: twinkle var(--d, 3s) var(--delay, 0s) infinite ease-in-out;
+      }
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(0);
+        }
+        50% {
+          opacity: 0.7;
+          transform: scale(1);
+        }
+      }
+
+      .balloons-wrap {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .balloon {
+        position: absolute;
+        bottom: -120px;
+        border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+        animation: floatUp linear infinite;
+        opacity: 0.65;
+      }
+      .balloon::after {
+        content: "";
+        position: absolute;
+        bottom: -18px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 1px;
+        height: 22px;
+        background: rgba(0, 0, 0, 0.15);
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) rotate(-3deg);
+          opacity: 0;
+        }
+        8% {
+          opacity: 0.65;
+        }
+        92% {
+          opacity: 0.65;
+        }
+        100% {
+          transform: translateY(-115vh) rotate(6deg);
+          opacity: 0;
+        }
+      }
+
+      .hero-tag {
+        display: inline-block;
+        background: var(--green-light);
+        color: var(--green-dark);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        padding: 6px 20px;
+        border-radius: 50px;
+        margin-bottom: 18px;
+        animation: fadeUp 0.6s 0.1s both;
+      }
+
+      .hero-title {
+        font-family: "Pacifico", cursive;
+        font-size: clamp(2.8rem, 9vw, 5.5rem);
+        color: var(--text);
+        line-height: 1.15;
+        animation: fadeUp 0.7s 0.2s both;
+      }
+      .hero-title .name {
+        color: var(--green-mid);
+        display: block;
+      }
+
+      .age-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--white);
+        border: 2px solid var(--green-light);
+        color: var(--text);
+        font-size: 1rem;
+        font-weight: 700;
+        padding: 10px 28px;
+        border-radius: 50px;
+        margin: 22px 0 30px;
+        box-shadow: 0 4px 18px rgba(168, 237, 202, 0.4);
+        animation: fadeUp 0.7s 0.35s both;
+      }
+
+      .from-label {
+        color: var(--subtle);
+        font-size: 0.75rem;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+        animation: fadeUp 0.7s 0.45s both;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-bottom: 40px;
+        animation: fadeUp 0.7s 0.55s both;
+      }
+      .chip {
+        background: var(--white);
+        border: 2px solid var(--green-light);
+        color: var(--text);
+        font-weight: 600;
+        font-size: 0.92rem;
+        padding: 7px 18px;
+        border-radius: 50px;
+        transition: all 0.2s;
+        cursor: default;
+      }
+      .chip:hover {
+        background: var(--green-light);
+        transform: translateY(-2px);
+      }
+
+      .gift-btn {
+        background: linear-gradient(135deg, var(--green-mid), #3daf6a);
+        color: var(--white);
+        border: none;
+        padding: 18px 48px;
+        border-radius: 60px;
+        font-family: "Poppins", sans-serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        cursor: pointer;
+        box-shadow: 0 8px 32px rgba(82, 194, 126, 0.45);
+        animation:
+          fadeUp 0.7s 0.7s both,
+          giftPulse 2.2s 2s infinite;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .gift-btn:hover {
+        transform: translateY(-4px) scale(1.04);
+        box-shadow: 0 14px 40px rgba(82, 194, 126, 0.55);
+      }
+      .gift-btn:active {
+        transform: scale(0.97);
+      }
+
+      @keyframes giftPulse {
+        0%,
+        100% {
+          box-shadow: 0 8px 32px rgba(82, 194, 126, 0.45);
+        }
+        50% {
+          box-shadow: 0 8px 52px rgba(82, 194, 126, 0.7);
+          transform: scale(1.025);
+        }
+      }
+
+      /* ══════════════════════════════
+       SCREEN 2 — VOUCHER CHOICE
+    ══════════════════════════════ */
+      #s2 {
+        background: linear-gradient(
+          160deg,
+          var(--green-pale) 0%,
+          var(--white) 100%
+        );
+      }
+
+      .choice-eyebrow {
+        font-size: 0.78rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--subtle);
+        margin-bottom: 14px;
+      }
+      .choice-title {
+        font-family: "Pacifico", cursive;
+        font-size: clamp(2rem, 6vw, 3.2rem);
+        color: var(--text);
+        margin-bottom: 10px;
+      }
+      .choice-sub {
+        color: var(--subtle);
+        font-size: 0.97rem;
+        margin-bottom: 44px;
+      }
+
+      .cards {
+        display: flex;
+        gap: 22px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .vcard {
+        background: var(--white);
+        border: 3px solid var(--green-light);
+        border-radius: 28px;
+        padding: 44px 30px 36px;
+        width: 210px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        box-shadow: 0 4px 24px rgba(168, 237, 202, 0.25);
+        position: relative;
+        overflow: hidden;
+      }
+      .vcard::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, var(--green-pale), transparent);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .vcard:hover {
+        transform: translateY(-10px) scale(1.04);
+        border-color: var(--green-mid);
+        box-shadow: 0 20px 48px rgba(82, 194, 126, 0.3);
+      }
+      .vcard:hover::before {
+        opacity: 1;
+      }
+
+      .vcard-icon {
+        font-size: 3.2rem;
+        display: block;
+        margin-bottom: 16px;
+        position: relative;
+      }
+      .vcard-name {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 8px;
+        position: relative;
+      }
+      .vcard-desc {
+        font-size: 0.82rem;
+        color: var(--subtle);
+        line-height: 1.5;
+        position: relative;
+      }
+
+      .pick-hint {
+        margin-top: 40px;
+        color: #bbb;
+        font-size: 0.82rem;
+        letter-spacing: 1px;
+      }
+
+      /* ══════════════════════════════
+       SCREEN 3 — CELEBRATION
+    ══════════════════════════════ */
+      #s3 {
+        background: linear-gradient(
+          160deg,
+          var(--white) 0%,
+          var(--green-pale) 100%
+        );
+      }
+
+      .cel-emoji {
+        font-size: 5.5rem;
+        display: block;
+        margin-bottom: 16px;
+        animation: bounce 0.9s ease-in-out infinite;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-5deg);
+        }
+        50% {
+          transform: translateY(-22px) rotate(5deg);
+        }
+      }
+
+      .cel-title {
+        font-family: "Pacifico", cursive;
+        font-size: clamp(2.4rem, 7vw, 4rem);
+        color: var(--text);
+        margin-bottom: 20px;
+        line-height: 1.2;
+      }
+      .cel-title span {
+        color: var(--green-mid);
+      }
+
+      .cel-msg {
+        font-size: 1.05rem;
+        color: #555;
+        line-height: 1.85;
+        max-width: 500px;
+      }
+      .brand-badge {
+        display: inline-block;
+        background: var(--green-light);
+        color: var(--green-dark);
+        font-weight: 800;
+        padding: 2px 12px;
+        border-radius: 20px;
+      }
+
+      .hearts-wrap {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .heart {
+        position: absolute;
+        font-size: 1.4rem;
+        bottom: -60px;
+        animation: heartRise linear infinite;
+        opacity: 0;
+      }
+      @keyframes heartRise {
+        0% {
+          transform: translateY(0) scale(0.5);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(-110vh) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      /* ── shared util ── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(28px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ═══════════ SCREEN 1 — HERO ═══════════ -->
+    <div id="s1" class="screen active">
+      <div class="sparkle-field" id="sparkle-field"></div>
+      <div class="balloons-wrap" id="balloons-wrap"></div>
+
+      <div class="hero-tag">🎉 May 19th · Turning 25 🎉</div>
+
+      <h1 class="hero-title">
+        Happy Birthday
+        <span class="name">Didak! 🎂</span>
+      </h1>
+
+      <div class="age-pill">✨ The best frog ever ✨ Obichame te ✨</div>
+
+      <p class="from-label">with all the love from</p>
+
+      <div class="chips">
+        <span class="chip">Ivana 💚</span>
+        <span class="chip">Didi 💚</span>
+        <span class="chip">Dido 💚</span>
+        <span class="chip">Gabby 💚</span>
+        <span class="chip">Yotsy 💚</span>
+      </div>
+
+      <button class="gift-btn" onclick="goChoice()">
+        🎁 Open your present!
+      </button>
+    </div>
+
+    <!-- ═══════════ SCREEN 2 — VOUCHER CHOICE ═══════════ -->
+    <div id="s2" class="screen">
+      <p class="choice-eyebrow">🎁 your gift awaits</p>
+      <h2 class="choice-title">Vaucherche!</h2>
+      <p class="choice-sub">Keep slaying sweety 👑</p>
+
+      <div class="cards">
+        <div class="vcard" onclick="goCelebrate('Gymshark')">
+          <span class="vcard-icon">🦈</span>
+          <div class="vcard-name">Gymshark</div>
+          <div class="vcard-desc">Za da se chuvstvash baby luks+pari=💪</div>
+        </div>
+        <div class="vcard" onclick="goCelebrate('AYBL')">
+          <span class="vcard-icon">🌿</span>
+          <div class="vcard-name">AYBL</div>
+          <div class="vcard-desc">Za da si silen i moshten muj✨ fruc</div>
+        </div>
+      </div>
+
+      <p class="pick-hint">tap the one you love most ↑</p>
+    </div>
+
+    <!-- ═══════════ SCREEN 3 — CELEBRATION ═══════════ -->
+    <div id="s3" class="screen">
+      <div class="hearts-wrap" id="hearts-wrap"></div>
+
+      <span class="cel-emoji">🥳</span>
+      <h2 class="cel-title">Yaaay! <span>Let's go!</span></h2>
+      <p class="cel-msg" id="cel-msg"></p>
+    </div>
+
+    <script>
+      /* ─── BALLOONS ─── */
+      const balloonColors = [
+        "#a8edca",
+        "#7de3b0",
+        "#c7f9e5",
+        "#52c27e",
+        "#b5f0d4",
+        "#d0f7e8",
+      ];
+      const balloonsWrap = document.getElementById("balloons-wrap");
+
+      function spawnBalloon() {
+        const b = document.createElement("div");
+        b.className = "balloon";
+        const sz = 28 + Math.random() * 28;
+        b.style.cssText = `
+      left:${Math.random() * 100}vw;
+      width:${sz}px; height:${sz * 1.3}px;
+      background:${balloonColors[~~(Math.random() * balloonColors.length)]};
+      animation-duration:${7 + Math.random() * 7}s;
+      animation-delay:${Math.random() * 3}s;
+    `;
+        balloonsWrap.appendChild(b);
+        setTimeout(() => b.remove(), 16000);
+      }
+
+      for (let i = 0; i < 6; i++) spawnBalloon();
+      setInterval(spawnBalloon, 900);
+
+      /* ─── SPARKLES ─── */
+      const sparkleField = document.getElementById("sparkle-field");
+      for (let i = 0; i < 28; i++) {
+        const sp = document.createElement("div");
+        sp.className = "sp";
+        sp.style.cssText = `
+      left:${Math.random() * 100}%;
+      top:${Math.random() * 100}%;
+      --d:${2 + Math.random() * 3}s;
+      --delay:${Math.random() * 4}s;
+      width:${4 + Math.random() * 6}px;
+      height:${4 + Math.random() * 6}px;
+      background:${balloonColors[~~(Math.random() * balloonColors.length)]};
+    `;
+        sparkleField.appendChild(sp);
+      }
+
+      /* ─── CONFETTI ─── */
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+      let rafId = null;
+
+      function resize() {
+        canvas.width = innerWidth;
+        canvas.height = innerHeight;
+      }
+      addEventListener("resize", resize);
+      resize();
+
+      const confColors = [
+        "#a8edca",
+        "#52c27e",
+        "#c7f9e5",
+        "#ffd166",
+        "#ff9ff3",
+        "#74b9ff",
+        "#ffffff",
+      ];
+
+      function makeParticle(x, y, burst) {
+        const angle = burst ? Math.random() * Math.PI * 2 : 0;
+        const speed = burst ? 4 + Math.random() * 10 : 1 + Math.random() * 2;
+        return {
+          x: x ?? Math.random() * canvas.width,
+          y: y ?? -10,
+          vx: burst ? Math.cos(angle) * speed : (Math.random() - 0.5) * 2,
+          vy: burst ? Math.sin(angle) * speed - 4 : 2 + Math.random() * 3,
+          color: confColors[~~(Math.random() * confColors.length)],
+          w: 6 + Math.random() * 7,
+          h: 3 + Math.random() * 4,
+          rot: Math.random() * 360,
+          rotV: (Math.random() - 0.5) * 12,
+          life: 1,
+          fade: burst ? 0.007 : 0.006 + Math.random() * 0.004,
+          circle: Math.random() > 0.55,
+        };
+      }
+
+      function burst(x, y, count = 160) {
+        for (let i = 0; i < count; i++)
+          particles.push(makeParticle(x, y, true));
+        if (!rafId) drawConf();
+      }
+
+      function rain(count = 120) {
+        for (let i = 0; i < count; i++)
+          particles.push(makeParticle(null, null, false));
+        if (!rafId) drawConf();
+      }
+
+      function drawConf() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles = particles.filter((p) => p.life > 0);
+        for (const p of particles) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          if (p.circle) {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+          ctx.restore();
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.12;
+          p.rot += p.rotV;
+          p.life -= p.fade;
+        }
+        rafId = particles.length ? requestAnimationFrame(drawConf) : null;
+      }
+
+      /* ─── HEARTS ─── */
+      const heartsWrap = document.getElementById("hearts-wrap");
+      const heartEmojis = ["💚", "💚", "🍀", "✨", "💚", "🌿"];
+
+      function spawnHeart() {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = heartEmojis[~~(Math.random() * heartEmojis.length)];
+        h.style.cssText = `
+      left:${5 + Math.random() * 90}%;
+      font-size:${1 + Math.random() * 1.2}rem;
+      animation-duration:${5 + Math.random() * 5}s;
+      animation-delay:${Math.random() * 2}s;
+    `;
+        heartsWrap.appendChild(h);
+        setTimeout(() => h.remove(), 12000);
+      }
+
+      /* ─── NAVIGATION ─── */
+      function showScreen(id) {
+        document.querySelectorAll(".screen").forEach((s) => {
+          s.classList.remove("active", "pop-in");
+        });
+        const el = document.getElementById(id);
+        el.classList.add("active");
+        requestAnimationFrame(() => el.classList.add("pop-in"));
+      }
+
+      function goChoice() {
+        rain(80);
+        showScreen("s2");
+      }
+
+      function goCelebrate(brand) {
+        const msgs = {
+          Gymshark: `Enjoy your <span class="brand-badge">Gymshark</span> voucher, sweety! 🦈<br><br>
+        Go get yourself the most iconic matching set,<br>
+        slay every single workout, and remember —<br>
+        you are literally that girl. 👑<br><br>
+        Happy 25th, Didak! We love you to bits!<br>
+        — Ivana, Didi, Dido, Gabby & Yotsy 💚`,
+          AYBL: `Enjoy your <span class="brand-badge">AYBL</span> voucher, sweety! 🌿<br><br>
+        New gym era unlocked — go pick something gorgeous,<br>
+        hit the gym in full style, and remember —<br>
+        you're literally the moment. 👑<br><br>
+        Happy 25th, Didak! We love you so much!<br>
+        — Ivana, Didi, Dido, Gabby & Yotsy 💚`,
+        };
+        document.getElementById("cel-msg").innerHTML = msgs[brand];
+        showScreen("s3");
+
+        // confetti cascade
+        setTimeout(() => burst(innerWidth * 0.5, innerHeight * 0.4, 180), 200);
+        setTimeout(() => burst(innerWidth * 0.2, innerHeight * 0.6, 100), 700);
+        setTimeout(() => burst(innerWidth * 0.8, innerHeight * 0.6, 100), 1100);
+        setTimeout(() => rain(60), 1600);
+
+        // hearts
+        let hCount = 0;
+        const hInt = setInterval(() => {
+          spawnHeart();
+          if (++hCount > 18) clearInterval(hInt);
+        }, 280);
+      }
+
+      /* ─── initial confetti on load ─── */
+      window.addEventListener("load", () => setTimeout(() => rain(70), 600));
+    </script>
+  </body>
+</html>
